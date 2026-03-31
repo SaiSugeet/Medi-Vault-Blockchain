@@ -1,0 +1,64 @@
+# ----------------------------
+# Environment and secrets
+# ----------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*private*
+*.bak
+
+# ----------------------------
+# Node / package manager
+# ----------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ----------------------------
+# Build / cache / coverage
+# ----------------------------
+dist/
+build/
+coverage/
+.nyc_output/
+.cache/
+cache/
+artifacts/
+typechain-types/
+
+# ----------------------------
+# Local generated data
+# ----------------------------
+test-wallets/
+demo/
+deployment-info.json
+deployment-proof.txt
+deployed_address.txt
+abi.json
+demo.sym
+
+# ----------------------------
+# OS/editor junk
+# ----------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ----------------------------
+# Large local archives / binaries
+# ----------------------------
+*.tar.gz
+*.tar.gz.*
+*.zip
+
+# ----------------------------
+# IPFS / Kubo binaries
+# ----------------------------
+kubo/

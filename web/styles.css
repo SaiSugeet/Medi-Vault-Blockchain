@@ -1,0 +1,243 @@
+:root {
+  --bg: #0a0f1c;
+  --bg-elevated: #11192c;
+  --card: #16243e;
+  --card-soft: #1a2c4a;
+  --text: #ecf2ff;
+  --muted: #97abc7;
+  --accent: #2dd4bf;
+  --accent-2: #3b82f6;
+  --border: #274164;
+  --danger: #ff6b6b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Segoe UI", "Inter", sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, #1b355f 0%, transparent 45%),
+    radial-gradient(circle at 90% 0%, #113a53 0%, transparent 35%),
+    var(--bg);
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  border-right: 1px solid var(--border);
+  background: rgba(8, 13, 24, 0.92);
+  backdrop-filter: blur(6px);
+  padding: 1.2rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.brand p {
+  margin: 0.4rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.sidebar nav a {
+  color: #c9d8ef;
+  text-decoration: none;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+}
+
+.sidebar nav a:hover {
+  border-color: var(--accent-2);
+}
+
+.status-pill {
+  margin-top: 1rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid #2f5c95;
+  color: #bcd6ff;
+  font-size: 0.88rem;
+}
+
+.content {
+  padding: 1.2rem;
+}
+
+.hero {
+  background: linear-gradient(135deg, #1b2f52, #11223e);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.headline h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.headline p {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+}
+
+.metrics {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.metric {
+  background: var(--card-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.7rem;
+}
+
+.metric span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  color: #dff8ff;
+  overflow-wrap: anywhere;
+}
+
+.grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.checklist-card {
+  margin-bottom: 0.9rem;
+}
+
+.checklist {
+  margin: 0.65rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.checklist li {
+  color: #ffcbcb;
+}
+
+.checklist li.ok {
+  color: #9effc7;
+}
+
+.card label {
+  display: block;
+  margin-top: 0.62rem;
+  margin-bottom: 0.24rem;
+  font-size: 0.9rem;
+}
+
+input, textarea, button {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 0.62rem;
+  font-size: 0.94rem;
+}
+
+input, textarea {
+  color: var(--text);
+  background: #0f1a2e;
+}
+
+button {
+  border: none;
+  color: #021b1f;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  cursor: pointer;
+  margin-top: 0.75rem;
+}
+
+button:hover {
+  filter: brightness(1.05);
+}
+
+.row {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.row input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.result {
+  margin-top: 0.75rem;
+  min-height: 80px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+  border: 1px solid #24456e;
+  background: #08111f;
+  color: #cce4ff;
+  padding: 0.75rem;
+}
+
+.result.tall { min-height: 250px; }
+.full { grid-column: 1 / -1; }
+.error { color: var(--danger); }
+
+@media (max-width: 980px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}

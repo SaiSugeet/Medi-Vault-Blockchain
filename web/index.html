@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediVault</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.15.0/dist/ethers.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <h1>MediVault</h1>
+          <p>On-chain Research Payments</p>
+        </div>
+        <nav>
+          <a href="#researcher">Researcher</a>
+          <a href="#patient">Patient</a>
+          <a href="#operator">Operator</a>
+          <a href="#explorer">Explorer</a>
+          <a href="#events">Events</a>
+        </nav>
+        <div id="health" class="status-pill">Checking backend...</div>
+      </aside>
+
+      <main class="content">
+        <section class="hero">
+          <div class="headline">
+            <h2>Professional Blockchain Operations Dashboard</h2>
+            <p>Submit paid queries, distribute rewards, and monitor contract activity in one control plane.</p>
+          </div>
+          <div class="metrics">
+            <article class="metric">
+              <span>Contract</span>
+              <strong id="metric-contract">-</strong>
+            </article>
+            <article class="metric">
+              <span>Total Queries</span>
+              <strong id="metric-queries">-</strong>
+            </article>
+            <article class="metric">
+              <span>Connected Wallet</span>
+              <strong id="metric-wallet">Not connected</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="card checklist-card">
+          <h3>Setup Checklist</h3>
+          <p>Use this before demoing your resume project.</p>
+          <ul id="setup-checklist" class="checklist">
+            <li data-check="backend">Backend reachable</li>
+            <li data-check="rpc">RPC configured</li>
+            <li data-check="contract">Contract address configured</li>
+            <li data-check="owner">Owner key configured</li>
+            <li data-check="operatorKey">Operator API key configured</li>
+            <li data-check="wallet">Wallet connected</li>
+            <li data-check="sepolia">Wallet network is Sepolia (11155111)</li>
+          </ul>
+        </section>
+
+        <section class="grid">
+      <section class="card" id="researcher">
+        <h3>Researcher Portal</h3>
+        <form id="query-form">
+          <label>Patient Count</label>
+          <input id="patient-count" type="number" min="1" value="10" required />
+
+          <label>Payment (ETH)</label>
+          <input id="payment-eth" type="text" value="0.001" required />
+
+          <div class="row">
+            <input id="use-proof" type="checkbox" />
+            <label for="use-proof">Submit with proof</label>
+          </div>
+
+          <label>Proof Hash (hex)</label>
+          <input id="proof-hash" type="text" placeholder="0x..." disabled />
+
+          <label>Result Count</label>
+          <input id="result-count" type="number" min="1" value="10" disabled />
+
+          <button type="submit">Submit Query</button>
+        </form>
+        <pre id="query-result" class="result"></pre>
+      </section>
+
+      <section class="card" id="patient">
+        <h3>Patient Portal</h3>
+        <button id="patient-connect">Connect Wallet</button>
+        <p id="patient-address">Not connected</p>
+        <p>Earnings: <strong id="patient-earnings">0 ETH</strong></p>
+        <div class="row">
+          <button id="patient-refresh">Refresh Earnings</button>
+          <button id="patient-withdraw">Withdraw</button>
+        </div>
+        <pre id="patient-result" class="result"></pre>
+      </section>
+
+      <section class="card" id="operator">
+        <h3>Operator Distribution</h3>
+        <p>Uses owner key on backend (`/api/distribute`).</p>
+        <label>Query ID</label>
+        <input id="op-query-id" type="number" min="0" value="0" />
+
+        <label>Batch Size</label>
+        <input id="op-batch-size" type="number" min="1" value="5" />
+
+        <label>Patient Addresses (comma/newline separated)</label>
+        <textarea id="op-addresses" rows="8" placeholder="0xabc..., 0xdef..."></textarea>
+
+        <label>Operator API Key</label>
+        <input id="op-api-key" type="password" placeholder="Enter OPERATOR_API_KEY value" />
+
+        <button id="op-distribute">Run Distribution Batch</button>
+        <pre id="op-result" class="result"></pre>
+      </section>
+
+      <section class="card" id="explorer">
+        <h3>Query Explorer</h3>
+        <div class="row">
+          <input id="inspect-id" type="number" min="0" value="0" />
+          <button id="inspect-btn">Inspect Query</button>
+        </div>
+        <pre id="inspect-result" class="result"></pre>
+      </section>
+
+      <section class="card full" id="events">
+        <h3>Recent Contract Events</h3>
+        <button id="events-refresh">Refresh Events</button>
+        <pre id="events-result" class="result tall"></pre>
+      </section>
+    </section>
+    </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
